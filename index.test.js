@@ -8,6 +8,6 @@ describe('GET /', () => {
     const res = await request(app).get('/');
 
     assert.equal(res.status, 200);
-    assert.equal(res.text, 'Hello World');
+    assert.equal(res.text, 'Hello from repoooooooo');
   });
 });
