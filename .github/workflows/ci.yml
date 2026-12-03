@@ -1,0 +1,25 @@
+on:
+    pull_request:
+
+jobs:
+    test-and-build:
+
+         runs-on: ubuntu-latest
+
+         steps:
+          - name: Checkout repository
+            uses: actions/checkout@v7.0.1
+        
+          - name: set up node
+            uses: actions/setup-node@v7.2.0
+            with:
+                node-version: '22'
+                cache: 'npm'
+          - name: install dependencies
+            run: npm ci
+
+          - name: run tests
+            run: npm test
+
+          - name: build docker image
+            run: docker build -t hello-world-back:v1.0.0 .
