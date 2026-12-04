@@ -18,7 +18,9 @@ jobs:
 
           - name: build and push to docker hub
             run : |
-              docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hello-express:latest .
+              docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hello-express:latest \
+              -t ${{ secrets.DOCKERHUB_USERNAME }}/hello-express:${{ github.sha }} .
+
               docker push ${{ secrets.DOCKERHUB_USERNAME }}/hello-express:latest
               docker push ${{ secrets.DOCKERHUB_USERNAME }}/hello-express:${{github.sha}}
              
